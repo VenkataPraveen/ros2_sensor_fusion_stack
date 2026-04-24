@@ -1,0 +1,31 @@
+{
+    "name": "ROS 2 Fusion Dev",
+    "dockerComposeFile": [
+        "../docker/docker-compose.yaml"
+    ],
+    "service": "dev",
+    "workspaceFolder": "/home/devuser/ros2_ws",
+    "overrideCommand": false,
+    "shutdownAction": "none",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cpptools-extension-pack",
+                "ms-python.python",
+                "ms-iot.vscode-ros",
+                "twxs.cmake",
+                "ms-vscode.cmake-tools",
+                "xaver.clang-format",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "C_Cpp.default.cppStandard": "c++17",
+                "editor.formatOnSave": true
+            }
+        }
+    },
+    "remoteUser": "devuser",
+    "postCreateCommand": "bash -lc 'echo \"source /opt/ros/jazzy/setup.bash\" >> ~/.bashrc'"
+}

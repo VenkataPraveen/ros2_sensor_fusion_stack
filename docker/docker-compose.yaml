@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ros2_fusion_dev:latest
+    container_name: ros2_fusion_dev
+    hostname: ros2-fusion-dev
+    ipc: host
+    tty: true
+    stdin_open: true
+    ports:
+      - "8765:8765"
+    volumes:
+      - ../ros2_ws:/home/devuser/ros2_ws
+    environment:
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - ROS_DOMAIN_ID=42
+    command: /bin/bash
